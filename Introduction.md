@@ -1,0 +1,13 @@
+RxQAP is a functional reactive programming interface for the QIX Engine. Specifically, it uses RxJS to implement the Observable pattern around QIX Engine API calls.
+
+The QIX Engine is an asynchronous and reactive beast. It is reactive in that it is constantly changing its state based on input from the user. Imagine the Qlik Sense client as an example. The user makes a selection in a field, causing the state of the data model to reduce around that selection. Subsequently, any chart that the user is seeing on the page is now out of date as it doesn't correspond with the new state of the data model. In order to stay in sync, the charts must **react** to the changed state of the data model by getting the latest data.
+
+The QIX Engine revolves around this concept. The user triggers some sort of event on the QIX Engine. The engine reacts to that event by completing an action. This action may cause a state change of some sort: the data model might be reduced or expanded, or perhaps a property of an entity like an application or object is updated. The QIX Engine then notifies us that some changes happened, and tells us what entities might be affected.
+
+That is the end of the road there. The engine will not push out updates for anything. It is up to the developer working with the engine to **react** to the change notifications and act accordingly. For example, if I have a web app where I am displaying the last saved date of a Qlik app, I will need to react whenever the engine tells me that the app's properties changed. My reaction will be to ask the QIX Engine for the latest app properties so that I can update my display.
+
+The QIX Engine is also asynchronous. Multiple actions can happen in the QIX Engine in parallel. They will resolve later in time, depending on how long the operation took for the engine to complete. Furthermore, we are usually interacting with the QIX Engine over a network, introducing network latency to the equation.
+
+Because of this reactive and asynchronous behavior, the Engine can become complicated to work with. Simple "Hello World" examples are clear enough, but using the QIX Engine in a large scale interactive project, with lots of triggers for API calls and reactions from Engine changes, represents a new challenge.
+
+Functional reactive programming is a paradigm that pairs well with the reactive and asynchronous Engine. By using FRP with QIX, developers can model complex applications with transparent and maintainable code. For background on reactive programming, we highly recommend [The introduction to Reactive Progamming you've been missing](https://gist.github.com/staltz/868e7e9bc2a7b8c1f754) by André Staltz.
