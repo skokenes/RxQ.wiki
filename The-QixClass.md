@@ -21,5 +21,11 @@ In the QIX Engine, [there are various classes that you can call API methods agai
 
 Each of these classes has it's own set of API calls you can make against an instance of that class. For example, if I have an App instance, I can make an API call like `clearAll` that will clear all selections in the app. This same method does not exist under other classes, like the variable class where `clearAll` does not apply.
 
+Under the hood, RxQAP implements a JS class called "QixClass" that models the classes from the server. An instance of a `QixClass` will have a type (corresponding with the above list of classes), a session, handle, and methods that can be called on it. These methods correspond with the Engine API calls documented for each class. So for example, I could have an instance of `QixClass` for an app that I have open on a server. I can call a `clearAll` method on that instance to execute the clearAll Engine API call:
+```javascript
+myApp; // -> assume we've got a QixClass of type "Doc" (App) for an open session with the Engine
 
+myApp.clearAll() // -> executes Engine API call to clearAll on that app
+```
 
+While using RxQAP, you may or may not directly interact with QixClass instances. However, its important to understand what they are as RxQAP has operators designed to work only with observables that deliver this data type.
