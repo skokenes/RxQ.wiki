@@ -26,6 +26,7 @@ Under the hood, RxQAP implements a JS class called "QixClass" that models the cl
 myApp; // -> assume we've got a QixClass of type "Doc" (App) for an open session with the Engine
 
 myApp.clearAll() // -> executes Engine API call to clearAll on that app
+// -> returns an Observable that streams the results of the api call
 ```
 
 While using RxQAP, you may or may not directly interact with QixClass instances. However, its important to understand what they are as RxQAP has operators designed to work only with observables that deliver this data type.
